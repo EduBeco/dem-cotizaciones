@@ -50,15 +50,16 @@
   /* ---------- Watermark (marca de agua propia del brandbook) ---------- */
   .watermark{
     position: absolute;
-    top: -40px;
-    right: -160px;
-    width: 640px;
+    top: -70px;
+    right: -640px;
+    width: 1000px;
     max-width: none;
     opacity: 0.055;
     z-index: 0;
     pointer-events: none;
   }
   .watermark svg{ width: 100%; height: auto; display:block; }
+  @media (max-width: 639px){ .watermark{ right: -440px; width: 700px; } }
 
   .content{ position: relative; z-index: 1; }
 
@@ -124,6 +125,9 @@
   }
 
   /* ---------- Section headers (jerarquía reforzada) ---------- */
+  .pay-note{ font-size: 13.5px; color: var(--ink-70); margin: -38px 0 52px; }
+  .project-line{ font-weight: 800; font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; color: var(--teal); margin: -18px 0 28px; max-width: 24ch; }
+
   .section-title{
     font-size: 21px;
     font-weight: 800;
@@ -192,7 +196,7 @@
   .hitos-total td{ border-bottom:none; border-top: 1.5px solid var(--ink); font-weight: 700; padding-top: 14px; }
 
   /* ---------- Datos bancarios (fijo, todos los servicios) ---------- */
-  .bank-details{ margin-bottom: 52px; padding: 18px 20px; background: var(--panel); border-left: 3px solid var(--teal); }
+  .bank-details{ margin-top: 44px; margin-bottom: 52px; padding: 18px 20px; background: var(--panel); border-left: 3px solid var(--teal); }
   .bank-details-note{ font-size: 13.5px; color: var(--ink-70); margin: 0 0 14px; font-weight: 400; }
   .bank-details-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 14px 20px; }
   .bank-cell{ font-size: 13.5px; }
@@ -335,13 +339,15 @@
         </svg>
       </div>
       <div class="masthead-right">
-        <a href="mailto:None">None</a>
+        <a href="mailto:ebecerril@demstudio3.com">ebecerril@demstudio3.com</a>
       </div>
     </div>
 
     <div class="ref mono">COT_010_01</div>
     <div class="ref-date mono">9 de diciembre de 2026</div>
-    <h1>EDGE_Completo para el PRUEBA Proyecto (borrar)</h1>
+    
+    <h1>Consultoría EDGE</h1>
+    <div class="project-line">Proyecto: PRUEBA Proyecto (borrar)</div>
 
     <div class="addressee">
       
@@ -351,7 +357,7 @@
     </div>
 
     <p class="lede">
-      Estimado Contacto de prueba, le remitimos la propuesta técnico-económica para el acompañamiento en el proceso de EDGE_Completo del proyecto "PRUEBA Proyecto (borrar)". A continuación, el detalle del proyecto, la inversión y el cronograma propuesto.
+      Estimado Contacto de prueba, le remitimos la propuesta técnico-económica para el acompañamiento en el proceso de Consultoría EDGE del proyecto "PRUEBA Proyecto (borrar)". A continuación, el detalle del proyecto, la inversión y el cronograma propuesto.
     </p>
 
     
@@ -363,9 +369,9 @@
       <div class="titleblock-grid mono">
         <div class="tb-cell"><div class="tb-label">Área construida</div><div class="tb-value">1,000 m²</div></div>
         <div class="tb-cell"><div class="tb-label">Niveles</div><div class="tb-value">—</div></div>
-        <div class="tb-cell"><div class="tb-label">Uso principal</div><div class="tb-value small">—</div></div>
-        <div class="tb-cell"><div class="tb-label">Ubicación</div><div class="tb-value small">Por confirmar</div></div>
-        <div class="tb-cell"><div class="tb-label">Meta esperada</div><div class="tb-value small">—</div></div>
+        <div class="tb-cell"><div class="tb-label">Uso principal</div><div class="tb-value small">Residencial Multifamiliar</div></div>
+        <div class="tb-cell"><div class="tb-label">Ubicación</div><div class="tb-value small">Miraflores, Lima</div></div>
+        <div class="tb-cell"><div class="tb-label">Meta esperada</div><div class="tb-value small">Prueba</div></div>
         <div class="tb-cell"><div class="tb-label">Etapas de construcción</div><div class="tb-value small">1</div></div>
       </div>
     </div>
@@ -426,18 +432,7 @@
       </table>
     </div>
 
-    <!-- Datos bancarios: fijos, aplican a TODAS las cotizaciones sin
-         importar el servicio — por eso viven directo en la plantilla,
-         no en un campo de Airtable. -->
-    <div class="bank-details">
-      <p class="bank-details-note">Los desembolsos serán mediante transferencia bancaria a nuestras cuentas:</p>
-      <div class="bank-details-grid mono">
-        <div class="bank-cell"><div class="bank-label">Cuenta a nombre de</div>DEM STUDIO</div>
-        <div class="bank-cell"><div class="bank-label">Cuenta BCP dólares</div>1937233582193</div>
-        <div class="bank-cell"><div class="bank-label">CCI</div>00219300723358219319</div>
-        <div class="bank-cell"><div class="bank-label">Cuenta detracciones (BN)</div>00-076-205507</div>
-      </div>
-    </div>
+    <p class="pay-note">Los datos bancarios para los desembolsos se encuentran al final de este documento.</p>
 
     <div class="section-title">Plazos estimados</div>
     <div class="plazos">
@@ -551,14 +546,28 @@
     </div>
     
 
+    <!-- Datos bancarios: fijos, aplican a TODAS las cotizaciones sin
+         importar el servicio — por eso viven directo en la plantilla,
+         no en un campo de Airtable. -->
+    <div class="bank-details">
+      <p class="bank-details-note">Los desembolsos serán mediante transferencia bancaria a nuestras cuentas:</p>
+      <div class="bank-details-grid mono">
+        <div class="bank-cell"><div class="bank-label">Cuenta a nombre de</div>DEM STUDIO</div>
+        <div class="bank-cell"><div class="bank-label">Cuenta BCP dólares</div>1937233582193</div>
+        <div class="bank-cell"><div class="bank-label">CCI</div>00219300723358219319</div>
+        <div class="bank-cell"><div class="bank-label">Cuenta detracciones (BN)</div>00-076-205507</div>
+      </div>
+    </div>
+
     <div class="signoff">
       Quedo atento a cualquier consulta o comentario.
       <!-- Firma y correo: fijos por socio que aprueba la cotización —
            viven como configuración en Python (un diccionario con los
            3 socios: nombre, rol, correo), no como campo de Airtable.
            El correo del masthead usa la misma fuente. -->
-      <div class="signature">None</div>
-      <div class="role">None</div>
+      <div class="signature">Eduardo Martín Becerril Cotera</div>
+      <div class="role">Gerente de Operaciones · Arquitecto</div>
+      <div class="role"><a href="mailto:ebecerril@demstudio3.com">ebecerril@demstudio3.com</a></div>
     </div>
 
     <div class="legal">
