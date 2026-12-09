@@ -1,0 +1,42 @@
+# Guardar en el repo como:  .github/workflows/generar-cotizacion.yml
+name: Generar cotización
+
+on:
+  workflow_dispatch:
+    inputs:
+      record_id:
+        description: "record_id de la cotización en Airtable (empieza con rec...)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar librerías
+        run: pip install requests markdown jinja2
+
+      - name: Configurar git
+        run: |
+          git config user.name "dem-automate"
+          git config user.email "ebecerril@demstudio3.com"
+
+      - name: Generar y publicar
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          GITHUB_PAGES_REPO_PATH: ${{ github.workspace }}
+          GITHUB_PAGES_BASE_URL: https://cotizaciones.demstudio3.com
+          RECORD_ID: ${{ inputs.record_id }}
+        run: |
+          python scripts/generar_cotizacion.py "$RECORD_ID" | tee salida.txt
+          echo "### Resultado" >> "$GITHUB_STEP_SUMMARY"
+          grep "Publicada en" salida.txt >> "$GITHUB_STEP_SUMMARY" || true
