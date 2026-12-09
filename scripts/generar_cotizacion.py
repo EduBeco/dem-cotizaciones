@@ -91,6 +91,12 @@ def obtener_socio(nombre_corto: str) -> dict:
     ese nombre no coincide con ninguno (typo, o cotización aún sin
     aprobar), devuelve un socio "vacío" en vez de romper el script.
     """
+    # Airtable guarda el nombre completo ("Eduardo Becerril Cotera"),
+    # pero SOCIOS usa el nombre corto ("Eduardo Becerril"): comparamos
+    # por prefijo para que ambos coincidan.
+    for clave, datos in SOCIOS.items():
+        if nombre_corto and nombre_corto.startswith(clave):
+            return datos
     return SOCIOS.get(nombre_corto, {
         "nombre_completo": None,
         "cargo": None,
@@ -174,7 +180,8 @@ def limpiar_cotizacion(datos_crudos: dict) -> dict:
         "area": _primer_valor(campos.get("Area (from Proyectos)")),
         "precio_sugerido": campos.get("Precio_Sugerido"),
         "precio_final": campos.get("Precio_Final"),
-        "aprobado_por": campos.get("Aprobado_Por"),
+        "aprobado_por": campos.get("Aprobado_por") or campos.get("Aprobado_Por"),
+        "meta_esperada": campos.get("Meta Esperada"),
         # 'estado' no se muestra en el documento, pero lo guardamos
         # para poder validar más adelante que la cotización ya haya
         # sido aprobada antes de generar el HTML final.
@@ -204,9 +211,9 @@ def limpiar_proyecto(datos_crudos: dict) -> dict:
     return {
         "nombre": campos.get("Nombre"),
         "area": campos.get("Area"),
-        "tipologia": campos.get("Tipo"),
+        "tipologia": campos.get("Tipologia"),
+        "ubicacion": campos.get("Ubicacion"),
         "niveles": campos.get("Niveles"),
-        "meta_esperada": campos.get("Meta_Esperada"),
     }
 
 
